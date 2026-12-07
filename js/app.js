@@ -385,7 +385,6 @@
       $('[data-add]').addEventListener('click', () => {
         if (!size) { $('[data-size-hint]').textContent = 'Оберіть розмір, щоб додати річ до кошика'; return; }
         cart.add(p.id, size);
-        toast(`${p.name}, розмір ${size}, у кошику`);
         openCart();
       });
 
