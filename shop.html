@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Магазин | BWR008</title>
+  <meta name="description" content="Каталог BWR008: худі, футболки, лонгсліви, бомбери, штани, кепки та шопери у чорному, білому й червоному кольорах.">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="shop">
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumbs"><a href="index.html">Головна</a><span>/</span>Магазин</div>
+        <h1>Магазин</h1>
+        <p>Уся колекція в трьох кольорах. Фільтруйте за капсулою, кольором чи категорією.</p>
+      </div>
+      <div class="ratio-bar" aria-hidden="true"><span class="b"></span><span class="w"></span><span class="r"></span></div>
+    </section>
+
+    <section class="section section--white" style="padding-top:48px">
+      <div class="container shop">
+        <aside class="filters" data-filters aria-label="Фільтри"></aside>
+        <div>
+          <div class="shop__toolbar">
+            <div style="display:flex;gap:16px;align-items:center">
+              <button class="btn btn--black filters-toggle" data-filters-open style="min-height:44px;padding:0 18px">Фільтри</button>
+              <span class="shop__count" data-count></span>
+            </div>
+            <label class="select"><span class="sr-only">Сортування</span>
+              <select data-sort>
+                <option value="default">За замовчуванням</option>
+                <option value="price-asc">Ціна: від низької</option>
+                <option value="price-desc">Ціна: від високої</option>
+                <option value="color">За кольором</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid grid--3" data-grid></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/garments.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
