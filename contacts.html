@@ -4,53 +4,51 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Контакти | BWR008</title>
-  <meta name="description" content="Зв'язатися з BWR008: email, Telegram, Instagram, шоурум.">
-  <meta name="theme-color" content="#0b0b0b">
+  <meta name="description" content="Зв’язатися з BWR008 або записатися на примірку в ательє в Києві.">
+  <meta name="theme-color" content="#131211">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Onest:wght@300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="contacts">
   <main>
-    <section class="page-hero">
+    <section class="page-head">
       <div class="container">
-        <div class="breadcrumbs"><a href="index.html">Головна</a><span>/</span>Контакти</div>
+        <div class="crumbs"><a href="index.html">Головна</a><span>/</span>Контакти</div>
         <h1>Контакти</h1>
-        <p>Питання щодо розміру, замовлення чи співпраці? Відповідаємо щодня з 10:00 до 20:00.</p>
+        <p>Консультанти відповідають щодня з 10:00 до 20:00. Підкажуть із розміром, допоможуть із замовленням і запишуть на примірку.</p>
       </div>
-      <div class="ratio-bar" aria-hidden="true"><span class="b"></span><span class="w"></span><span class="r"></span></div>
     </section>
 
-    <section class="section section--white">
+    <section class="section on-paper">
       <div class="container contact">
-        <div>
-          <span class="eyebrow">Зв’язок</span>
-          <div class="contact__list">
-            <div><h4>Email</h4><a href="mailto:hello@bwr008.com">hello@bwr008.com</a></div>
-            <div><h4>Телефон</h4><a href="tel:+380000000000">+380 (00) 000 00 00</a></div>
-            <div><h4>Telegram / Instagram</h4><a href="#">@bwr008</a></div>
-            <div><h4>Шоурум</h4><p>Київ, вул. Прикладна, 8<br><span style="font-size:15px;font-weight:400;opacity:.7">Пн–Нд, 11:00–20:00, за попереднім записом</span></p></div>
-          </div>
-        </div>
+        <dl>
+          <div><dt>Ательє</dt><dd>Київ, вулиця Прикладна, 8<small>Щодня з 11:00 до 20:00, за попереднім записом</small></dd></div>
+          <div><dt>Телефон</dt><dd><a href="tel:+380000000000">+380 00 000 00 00</a></dd></div>
+          <div><dt>Пошта</dt><dd><a href="mailto:atelier@bwr008.com">atelier@bwr008.com</a></dd></div>
+          <div><dt>Telegram та Instagram</dt><dd><a href="#">@bwr008</a></dd></div>
+        </dl>
         <form class="form" data-contact novalidate>
+          <h2 class="subtitle">Напишіть нам</h2>
           <div class="form__row">
             <div class="field"><label for="c-name">Ім’я</label><input id="c-name" name="name" required autocomplete="name"></div>
-            <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
+            <div class="field"><label for="c-email">Email або телефон</label><input id="c-email" name="contact" required autocomplete="email"></div>
           </div>
           <div class="field"><label for="c-topic">Тема</label>
             <select id="c-topic" name="topic">
-              <option>Питання щодо замовлення</option>
+              <option>Запис на примірку в ательє</option>
               <option>Підбір розміру</option>
-              <option>Обмін або повернення</option>
-              <option>Співпраця / опт</option>
+              <option>Замовлення або повернення</option>
+              <option>Пошиття за мірками</option>
+              <option>Ремонт</option>
               <option>Інше</option>
             </select>
           </div>
           <div class="field"><label for="c-msg">Повідомлення</label><textarea id="c-msg" name="message" required></textarea></div>
-          <label class="check"><input type="checkbox" required> Погоджуюсь на обробку персональних даних</label>
-          <button class="btn btn--black" type="submit" style="justify-self:start">Надіслати</button>
+          <label class="check"><input type="checkbox" required> Я погоджуюся на обробку персональних даних</label>
+          <div><button class="btn btn--solid" type="submit">Надіслати повідомлення</button></div>
         </form>
       </div>
     </section>

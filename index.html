@@ -3,137 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BWR008 — Black. White. Red. | Український бренд одягу</title>
-  <meta name="description" content="BWR008 — український бренд одягу капсульними колекціями у трьох кольорах: чорний, білий, червоний. Худі, футболки, бомбери, штани та аксесуари.">
-  <meta name="theme-color" content="#0b0b0b">
-  <meta property="og:title" content="BWR008 — Black. White. Red.">
-  <meta property="og:description" content="Капсульні колекції у трьох кольорах. 50% чорного, 30% білого, 20% червоного.">
+  <title>BWR008 | Український дім одягу</title>
+  <meta name="description" content="BWR008: одяг із кашеміру, вовни, шовку й шкіри у трьох кольорах. Капсули Nocturne, Atelier і Bordeaux, пошиті в Києві.">
+  <meta name="theme-color" content="#131211">
+  <meta property="og:title" content="BWR008">
+  <meta property="og:description" content="Три кольори, натуральні матеріали, невеликі тиражі.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Onest:wght@300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="home">
-
   <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="container hero__inner">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__band hero__band--onyx">
         <div>
-          <span class="eyebrow">Нова капсула 03 · SIGNAL</span>
-          <h1 class="hero__title">Black<br><span class="outline">White</span><br><span class="red">Red.</span></h1>
-          <p class="hero__lead">Три кольори. Жодних компромісів. Український одяг капсульними колекціями, які легко поєднуються між собою.</p>
+          <h1 id="hero-title">Одяг, який не треба поєднувати</h1>
+          <p>Чорний, білий і бордо. Кашемір, вовна та шовк, пошиті в Києві невеликими тиражами. Будь-яка річ BWR008 пасує до будь-якої іншої.</p>
           <div class="hero__cta">
-            <a href="shop.html" class="btn btn--red">До магазину</a>
-            <a href="collections.html" class="btn btn--ghost on-dark">Дивитись капсули</a>
-          </div>
-          <div class="hero__ratio">
-            <div class="ratio-bar" aria-hidden="true"><span class="b"></span><span class="w"></span><span class="r"></span></div>
-            <div class="ratio-legend"><span>50% чорний</span><span>30% білий</span><span class="red">20% червоний</span></div>
+            <a href="shop.html" class="btn btn--light">Переглянути колекцію</a>
+            <a href="about.html" class="link">Про ательє</a>
           </div>
         </div>
-        <div class="hero__visual" data-hero-visual aria-hidden="true"></div>
+      </div>
+      <div class="hero__band hero__band--chalk">
+        <a class="hero__piece" href="product.html?id=n-01" aria-label="Пальто Nocturne" data-hero-piece></a>
+      </div>
+      <div class="hero__band hero__band--red">
+        <div>
+          <span class="tag">Обмежений тираж</span>
+          <h2>Капсула Bordeaux</h2>
+          <a href="collections.html#bordeaux" class="link">Відкрити капсулу</a>
+        </div>
+      </div>
+      <div class="hero__wordmark" aria-hidden="true"><span>BWR008</span><span>BWR008</span><span>BWR008</span></div>
+    </section>
+
+    <section class="section on-paper">
+      <div class="container intro">
+        <div class="intro__side">
+          <span class="muted small">Про дім</span>
+        </div>
+        <div>
+          <p class="lede">Ми шиємо мало речей і робимо кожну так, щоб її носили десятиліттями. Три кольори в пропорції п’ятдесят, тридцять і двадцять. Жодного логотипа на виробі.</p>
+          <div style="margin-top:36px"><a class="link" href="about.html">Як ми працюємо</a></div>
+        </div>
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Black</span><span>White</span><span>Red</span><span>Капсула 01 Midnight</span><span>Капсула 02 Concrete</span><span>Капсула 03 Signal</span><span>Made in Ukraine</span>
-        <span>Black</span><span>White</span><span>Red</span><span>Капсула 01 Midnight</span><span>Капсула 02 Concrete</span><span>Капсула 03 Signal</span><span>Made in Ukraine</span>
-      </div>
-    </div>
+    <section aria-label="Капсули" data-capsules></section>
 
-    <!-- КАПСУЛИ -->
-    <section class="section section--white">
+    <section class="section on-dark">
       <div class="container">
         <div class="section__head">
-          <h2 class="section__title"><small class="eyebrow">Колекції</small>Капсули</h2>
-          <p class="section__lead">Кожна капсула є завершеним гардеробом. Речі з різних капсул поєднуються між собою, бо в них ті самі три кольори.</p>
+          <h2 class="title">Речі сезону</h2>
+          <a class="link" href="shop.html">Уся колекція</a>
         </div>
+        <div class="grid" data-selected></div>
       </div>
-      <div class="capsules" data-capsules></div>
     </section>
 
-    <!-- БЕСТСЕЛЕРИ -->
-    <section class="section section--black">
+    <section class="section on-chalk">
       <div class="container">
         <div class="section__head">
-          <h2 class="section__title"><small class="eyebrow">Обирають найчастіше</small>Бестселери</h2>
-          <a href="shop.html" class="link-arrow">Весь каталог</a>
+          <h2 class="title">Матеріали</h2>
+          <p class="muted">Ми купуємо тканини в тих самих фабрик, що й старі європейські доми, і не використовуємо синтетики там, де без неї можна обійтися.</p>
         </div>
-        <div class="grid" data-best></div>
+        <dl class="materials">
+          <div class="material"><dt>Кашемір</dt><dd>Пух кіз із Внутрішньої Монголії, пряжа у дві нитки. Светри важать на третину більше за звичайні.</dd></div>
+          <div class="material"><dt>Вовна</dt><dd>Габардин і креп італійського прядіння. Тримає стрілку й не блищить з роками.</dd></div>
+          <div class="material"><dt>Шовк</dt><dd>Важкий шармез 22 момме з матовим зворотом. Сорочки не просвічують і не мнуться.</dd></div>
+          <div class="material"><dt>Шкіра</dt><dd>Теляча шкіра рослинного дублення з Тоскани. З часом темнішає й набуває патини.</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- МАНІФЕСТ 50/30/20 -->
-    <section aria-labelledby="manifest-title">
-      <h2 id="manifest-title" class="sr-only">Принцип 50/30/20</h2>
-      <div class="manifest">
-        <div class="manifest__col manifest__col--b reveal">
-          <span class="eyebrow">Основа</span>
-          <div>
-            <div class="manifest__pct">50%</div>
-            <h3>Чорний</h3>
-            <p>Половина кожної колекції. Фундамент гардероба: стриманий, практичний і завжди доречний.</p>
-          </div>
-        </div>
-        <div class="manifest__col manifest__col--w reveal">
-          <span class="eyebrow">Баланс</span>
-          <div>
-            <div class="manifest__pct">30%</div>
-            <h3>Білий</h3>
-            <p>Світло й повітря. Дає контраст і чистоту лінії.</p>
-          </div>
-        </div>
-        <div class="manifest__col manifest__col--r reveal">
-          <span class="eyebrow">Акцент</span>
-          <div>
-            <div class="manifest__pct">20%</div>
-            <h3>Червоний</h3>
-            <p>Сигнал, який помічають.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ЛУКБУК -->
-    <section class="section section--white">
+    <section class="section on-dark">
       <div class="container">
-        <div class="section__head">
-          <h2 class="section__title"><small class="eyebrow">Лукбук</small>FW / 26</h2>
-          <a href="collections.html" class="link-arrow">Усі капсули</a>
-        </div>
-      </div>
-      <div class="lookbook" data-lookbook></div>
-    </section>
-
-    <!-- ПЕРЕВАГИ -->
-    <section class="section section--black">
-      <div class="container">
-        <div class="features">
-          <div class="feature reveal"><div class="feature__num">01</div><h4>Зроблено в Україні</h4><p>Шиємо на локальних виробництвах і контролюємо кожну партію.</p></div>
-          <div class="feature reveal"><div class="feature__num">02</div><h4>Щільні тканини</h4><p>Бавовна 240–420 г/м², яка тримає форму й колір роками.</p></div>
-          <div class="feature reveal"><div class="feature__num">03</div><h4>Доставка 1–3 дні</h4><p>Нова Пошта по всій Україні, безкоштовно від 3 000 ₴.</p></div>
-          <div class="feature reveal"><div class="feature__num">04</div><h4>14 днів на повернення</h4><p>Не підійшов розмір? Обміняємо або повернемо гроші.</p></div>
+        <div class="section__head"><h2 class="title">Сервіс дому</h2></div>
+        <div class="services">
+          <div class="service"><h3>Примірка вдома</h3><p>Кур’єр привезе кілька розмірів і почекає, поки ви приміряєте. Платите лише за те, що залишаєте.</p></div>
+          <div class="service"><h3>Ремонт назавжди</h3><p>Підшиємо, замінимо ґудзики чи підкладку безкоштовно, скільки б років не минуло від покупки.</p></div>
+          <div class="service"><h3>Ательє в Києві</h3><p>Підгонка по фігурі, приватний перегляд нової капсули й кава. За попереднім записом.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- РОЗСИЛКА -->
-    <section class="section section--red">
-      <div class="container newsletter">
-        <h2>Першими про<br>нові капсули</h2>
-        <form data-newsletter novalidate>
-          <div style="display:flex;width:100%">
-            <label for="nl-email" class="sr-only">Email</label>
-            <input id="nl-email" type="email" placeholder="Ваш email" required autocomplete="email">
-            <button type="submit">Підписатись →</button>
-          </div>
-        </form>
+    <section class="section on-red">
+      <div class="container letters">
+        <h2 class="title">Листи з ательє</h2>
+        <div>
+          <form data-letters novalidate>
+            <label for="l-email" class="sr-only">Email</label>
+            <input id="l-email" type="email" placeholder="Ваш email" required autocomplete="email">
+            <button type="submit">Підписатися</button>
+          </form>
+          <small>Пишемо кілька разів на рік, перед кожною капсулою. Підписники бачать її на тиждень раніше.</small>
+        </div>
       </div>
-      <div class="container"><small style="display:block;margin-top:14px;opacity:.85;font-size:13px">−10% на перше замовлення для підписників. Без спаму, тільки дропи.</small></div>
     </section>
   </main>
 

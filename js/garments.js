@@ -1,79 +1,118 @@
-/* BWR008 — векторні ілюстрації одягу (замість фото, доки немає зйомки). */
+/* BWR008 — векторні «студійні» зображення речей (тимчасова заміна фотографій).
+   Без логотипів: тихий люкс. Об'єм передано градієнтами, строчки — тонкими пунктирами. */
 window.BWR = window.BWR || {};
 
 (function () {
+  let uid = 0;
   const tones = {
-    black: { fill: '#161616', line: '#000000', detail: 'rgba(255,255,255,.14)', label: '#d7141a', print: '#f6f6f3' },
-    white: { fill: '#fbfbf8', line: '#c9c9c3', detail: 'rgba(0,0,0,.12)',       label: '#d7141a', print: '#111111' },
-    red:   { fill: '#d7141a', line: '#8e0c10', detail: 'rgba(0,0,0,.18)',       label: '#f6f6f3', print: '#111111' }
+    black: { a: '#2a2827', b: '#141312', c: '#070707', line: 'rgba(255,255,255,.09)', stitch: 'rgba(255,255,255,.16)', hw: '#8c7a5b' },
+    white: { a: '#fbfaf7', b: '#ebe8e2', c: '#cfcac1', line: 'rgba(60,50,40,.16)',    stitch: 'rgba(60,50,40,.22)',    hw: '#b59f78' },
+    red:   { a: '#8e1d24', b: '#68111a', c: '#3e080d', line: 'rgba(0,0,0,.22)',       stitch: 'rgba(255,220,210,.16)', hw: '#a88b5f' }
   };
 
+  function defs(t, id) {
+    return `<defs>
+      <linearGradient id="f${id}" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="${t.b}"/><stop offset=".38" stop-color="${t.a}"/><stop offset=".62" stop-color="${t.b}"/><stop offset="1" stop-color="${t.c}"/>
+      </linearGradient>
+      <linearGradient id="v${id}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".22"/>
+      </linearGradient>
+      <radialGradient id="s${id}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    </defs>`;
+  }
+
+  // кожна форма отримує: F — заливка, V — вертикальна тінь, t — тони
   const shapes = {
-    tee: (t) => `
-      <path d="M72 42 L102 30 Q120 46 138 30 L168 42 L206 78 L182 104 L166 92 L166 208 L74 208 L74 92 L58 104 L34 78 Z" fill="${t.fill}" stroke="${t.line}" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M102 30 Q120 46 138 30" fill="none" stroke="${t.detail}" stroke-width="5"/>
-      <path d="M74 92 L74 208 M166 92 L166 208" stroke="${t.detail}" stroke-width="1.5"/>
-      <text x="120" y="96" text-anchor="middle" font-family="Unbounded, Arial Black, sans-serif" font-size="13" font-weight="800" fill="${t.print}" letter-spacing="1">BWR008</text>
-      <rect x="158" y="190" width="8" height="12" fill="${t.label}"/>`,
+    coat: (F, V, t) => {
+      const body = 'M86 40 L106 30 L120 70 L134 30 L154 40 L182 60 L196 160 L210 268 L188 273 L174 168 L176 288 L64 288 L66 168 L52 273 L30 268 L44 160 L58 60 Z';
+      return `
+      <path d="${body}" fill="${F}"/><path d="${body}" fill="${V}"/>
+      <path d="M106 30 L98 52 L114 92 L120 70 Z" fill="${F}" stroke="${t.line}" stroke-width="1"/>
+      <path d="M134 30 L142 52 L126 92 L120 70 Z" fill="${F}" stroke="${t.line}" stroke-width="1"/>
+      <path d="M126 92 L128 288" stroke="${t.line}" stroke-width="1.4"/>
+      <path d="M130 96 L131 284" stroke="${t.stitch}" stroke-width=".8" stroke-dasharray="2 2.5"/>
+      <path d="M76 196 L104 192 M164 196 L136 192" stroke="${t.line}" stroke-width="1.6"/>
+      <path d="M60 62 Q66 116 66 168 L66 288 M180 62 Q174 116 174 168 L176 288" fill="none" stroke="${t.line}" stroke-width="1.4"/>
+      <path d="M48 250 L68 254 M192 250 L172 254" stroke="${t.line}" stroke-width="1"/>`;
+    },
 
-    longsleeve: (t) => `
-      <path d="M74 42 L102 30 Q120 46 138 30 L166 42 L190 72 L214 178 L190 186 L166 98 L166 208 L74 208 L74 98 L50 186 L26 178 L50 72 Z" fill="${t.fill}" stroke="${t.line}" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M102 30 Q120 46 138 30" fill="none" stroke="${t.detail}" stroke-width="5"/>
-      <path d="M27 172 L50 180 M213 172 L190 180" stroke="${t.detail}" stroke-width="6"/>
-      <text x="120" y="92" text-anchor="middle" font-family="Unbounded, Arial Black, sans-serif" font-size="9" font-weight="800" fill="${t.print}" letter-spacing="1">BWR008</text>
-      <rect x="158" y="190" width="8" height="12" fill="${t.label}"/>`,
+    knit: (F, V, t) => {
+      const body = 'M82 50 L106 40 Q120 52 134 40 L158 50 L184 70 L202 204 L182 210 L166 120 L166 246 L74 246 L74 120 L58 210 L38 204 L56 70 Z';
+      return `
+      <path d="${body}" fill="${F}"/><path d="${body}" fill="${V}"/>
+      <path d="M106 40 Q120 52 134 40" fill="none" stroke="${t.line}" stroke-width="7"/>
+      <path d="M106 40 Q120 52 134 40" fill="none" stroke="${t.stitch}" stroke-width="1" stroke-dasharray="1 2.2" transform="translate(0 3)"/>
+      <path d="M74 230 L166 230" stroke="${t.line}" stroke-width="16" stroke-dasharray="1.2 2.4"/>
+      <path d="M41 190 L59 196 M199 190 L181 196" stroke="${t.line}" stroke-width="12" stroke-dasharray="1.2 2.4"/>
+      <path d="M94 60 Q90 130 96 220 M146 60 Q150 130 144 220" fill="none" stroke="${t.line}" stroke-width="1" opacity=".7"/>`;
+    },
 
-    hoodie: (t) => `
-      <path d="M70 48 L96 38 L144 38 L170 48 L194 78 L216 182 L192 190 L168 104 L168 210 L72 210 L72 104 L48 190 L24 182 L46 78 Z" fill="${t.fill}" stroke="${t.line}" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M92 44 Q92 10 120 10 Q148 10 148 44 Q140 64 120 66 Q100 64 92 44 Z" fill="${t.fill}" stroke="${t.line}" stroke-width="2"/>
-      <path d="M100 44 Q120 58 140 44" fill="none" stroke="${t.detail}" stroke-width="3"/>
-      <path d="M112 56 L110 92 M128 56 L130 92" stroke="${t.print}" stroke-width="2" stroke-linecap="round"/>
-      <path d="M90 150 L150 150 L160 188 L80 188 Z" fill="none" stroke="${t.detail}" stroke-width="2.5"/>
-      <path d="M25 176 L48 184 M215 176 L192 184 M72 200 L168 200" stroke="${t.detail}" stroke-width="6"/>
-      <text x="120" y="122" text-anchor="middle" font-family="Unbounded, Arial Black, sans-serif" font-size="15" font-weight="800" fill="${t.print}" letter-spacing="1">BWR</text>
-      <rect x="160" y="186" width="8" height="12" fill="${t.label}"/>`,
+    shirt: (F, V, t) => {
+      const body = 'M82 52 L106 40 L120 52 L134 40 L158 52 L184 72 L200 208 L180 214 L166 122 L166 256 Q120 266 74 256 L74 122 L60 214 L40 208 L56 72 Z';
+      return `
+      <path d="${body}" fill="${F}"/><path d="${body}" fill="${V}"/>
+      <path d="M106 40 L120 66 L134 40 L130 32 L120 46 L110 32 Z" fill="${F}" stroke="${t.line}" stroke-width="1"/>
+      <path d="M104 40 L118 70 L106 74 Z M136 40 L122 70 L134 74 Z" fill="${F}" stroke="${t.line}" stroke-width="1"/>
+      <path d="M120 66 L120 262" stroke="${t.line}" stroke-width="1"/>
+      <path d="M124 70 L124 260" stroke="${t.stitch}" stroke-width=".7" stroke-dasharray="2 2.5"/>
+      ${[96, 128, 160, 192, 224].map((y) => `<circle cx="122" cy="${y}" r="2.1" fill="${t.a}" stroke="${t.line}" stroke-width=".8"/>`).join('')}
+      <path d="M86 64 L154 64" stroke="${t.stitch}" stroke-width=".7" stroke-dasharray="2 2.5"/>
+      <path d="M42 198 L60 204 M198 198 L180 204" stroke="${t.line}" stroke-width="1"/>`;
+    },
 
-    bomber: (t) => `
-      <path d="M68 46 L98 34 L142 34 L172 46 L196 80 L216 178 L190 186 L168 108 L168 204 L72 204 L72 108 L50 186 L24 178 L44 80 Z" fill="${t.fill}" stroke="${t.line}" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M98 34 Q120 52 142 34" fill="none" stroke="${t.detail}" stroke-width="8"/>
-      <path d="M120 46 L120 204" stroke="${t.detail}" stroke-width="2.5"/>
-      <path d="M120 46 L120 204" stroke="${t.print}" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/>
-      <path d="M72 194 L168 194" stroke="${t.detail}" stroke-width="12"/>
-      <path d="M26 172 L50 180 M214 172 L190 180" stroke="${t.detail}" stroke-width="7"/>
-      <path d="M84 140 L104 132 M156 140 L136 132" stroke="${t.detail}" stroke-width="3" stroke-linecap="round"/>
-      <rect x="44" y="86" width="16" height="6" fill="${t.label}" transform="rotate(12 52 89)"/>
-      <text x="146" y="80" text-anchor="middle" font-family="Unbounded, Arial Black, sans-serif" font-size="8" font-weight="800" fill="${t.print}">008</text>`,
+    tee: (F, V, t) => {
+      const body = 'M80 54 L106 44 Q120 56 134 44 L160 54 L198 88 L176 112 L164 102 L164 250 L76 250 L76 102 L64 112 L42 88 Z';
+      return `
+      <path d="${body}" fill="${F}"/><path d="${body}" fill="${V}"/>
+      <path d="M106 44 Q120 56 134 44" fill="none" stroke="${t.line}" stroke-width="4"/>
+      <path d="M76 102 L76 250 M164 102 L164 250" stroke="${t.line}" stroke-width="1"/>
+      <path d="M78 242 L162 242" stroke="${t.stitch}" stroke-width=".7" stroke-dasharray="2 2.5"/>
+      <path d="M48 94 L68 110 M192 94 L172 110" stroke="${t.stitch}" stroke-width=".7" stroke-dasharray="2 2.5"/>`;
+    },
 
-    pants: (t) => `
-      <path d="M78 26 L162 26 L174 214 L132 214 L120 92 L108 214 L66 214 Z" fill="${t.fill}" stroke="${t.line}" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M78 38 L162 38" stroke="${t.detail}" stroke-width="10"/>
-      <path d="M100 30 L100 46 M140 30 L140 46" stroke="${t.print}" stroke-width="1.5" opacity=".5"/>
-      <rect x="70" y="112" width="28" height="34" rx="2" fill="none" stroke="${t.detail}" stroke-width="2.5"/>
-      <rect x="142" y="112" width="28" height="34" rx="2" fill="none" stroke="${t.detail}" stroke-width="2.5"/>
-      <path d="M68 204 L108 204 M132 204 L172 204" stroke="${t.detail}" stroke-width="5"/>
-      <rect x="150" y="52" width="8" height="12" fill="${t.label}"/>`,
+    hoodie: (F, V, t) => {
+      const body = 'M76 62 L100 52 L140 52 L164 62 L188 84 L206 214 L186 220 L168 128 L168 254 L72 254 L72 128 L54 220 L34 214 L52 84 Z';
+      const hood = 'M94 58 Q92 20 120 20 Q148 20 146 58 Q138 80 120 82 Q102 80 94 58 Z';
+      return `
+      <path d="${body}" fill="${F}"/><path d="${body}" fill="${V}"/>
+      <path d="${hood}" fill="${F}"/><path d="${hood}" fill="${V}"/>
+      <path d="M102 58 Q120 74 138 58" fill="none" stroke="${t.line}" stroke-width="3"/>
+      <path d="M90 180 L150 180 L158 224 L82 224 Z" fill="none" stroke="${t.line}" stroke-width="1.2"/>
+      <path d="M72 240 L168 240 M37 202 L55 208 M203 202 L185 208" stroke="${t.line}" stroke-width="10" stroke-dasharray="1.2 2.4"/>`;
+    },
 
-    cap: (t) => `
-      <path d="M52 142 Q50 66 122 62 Q190 64 188 142 Z" fill="${t.fill}" stroke="${t.line}" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M52 142 Q120 124 218 148 Q206 170 160 166 Q104 158 52 156 Z" fill="${t.fill}" stroke="${t.line}" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M120 64 Q104 100 100 140 M122 64 Q148 100 150 138" fill="none" stroke="${t.detail}" stroke-width="2"/>
-      <circle cx="121" cy="63" r="5" fill="${t.fill}" stroke="${t.line}" stroke-width="2"/>
-      <text x="124" y="120" text-anchor="middle" font-family="Unbounded, Arial Black, sans-serif" font-size="14" font-weight="800" fill="${t.print}" letter-spacing="1">BWR008</text>
-      <rect x="66" y="128" width="10" height="7" fill="${t.label}"/>`,
+    trousers: (F, V, t) => {
+      const body = 'M80 34 L160 34 L172 280 L130 280 L120 112 L110 280 L68 280 Z';
+      return `
+      <path d="${body}" fill="${F}"/><path d="${body}" fill="${V}"/>
+      <path d="M80 46 L160 46" stroke="${t.line}" stroke-width="1"/>
+      <path d="M80 40 L160 40" stroke="${t.stitch}" stroke-width=".7" stroke-dasharray="2 2.5"/>
+      <path d="M100 46 L96 70 M108 46 L106 64 M140 46 L144 70 M132 46 L134 64" stroke="${t.line}" stroke-width="1"/>
+      <path d="M92 70 L89 280 M148 70 L151 280" stroke="${t.line}" stroke-width="1.2"/>
+      <path d="M80 60 L90 92 M160 60 L150 92" stroke="${t.line}" stroke-width="1"/>
+      <path d="M120 46 L120 106" stroke="${t.line}" stroke-width="1"/>`;
+    },
 
-    tote: (t) => `
-      <path d="M92 96 Q90 34 120 34 Q150 34 148 96" fill="none" stroke="${t.line}" stroke-width="9" stroke-linecap="round"/>
-      <path d="M92 96 Q90 34 120 34 Q150 34 148 96" fill="none" stroke="${t.fill}" stroke-width="5" stroke-linecap="round"/>
-      <path d="M62 92 L178 92 L190 214 L50 214 Z" fill="${t.fill}" stroke="${t.line}" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M62 102 L178 102" stroke="${t.detail}" stroke-width="2"/>
-      <text x="120" y="160" text-anchor="middle" font-family="Unbounded, Arial Black, sans-serif" font-size="20" font-weight="800" fill="${t.print}" letter-spacing="1">BWR</text>
-      <text x="120" y="184" text-anchor="middle" font-family="Unbounded, Arial Black, sans-serif" font-size="20" font-weight="800" fill="${t.label}" letter-spacing="1">008</text>`
+    bag: (F, V, t) => {
+      const body = 'M56 120 L184 120 L194 266 L46 266 Z';
+      return `
+      <path d="M86 122 Q86 58 120 58 Q154 58 154 122" fill="none" stroke="${t.c}" stroke-width="9" stroke-linecap="round"/>
+      <path d="M86 122 Q86 58 120 58 Q154 58 154 122" fill="none" stroke="${t.b}" stroke-width="6" stroke-linecap="round"/>
+      <path d="${body}" fill="${F}"/><path d="${body}" fill="${V}"/>
+      <path d="M58 130 L182 130" stroke="${t.stitch}" stroke-width=".8" stroke-dasharray="2 2.5"/>
+      <path d="M52 172 L60 260 M188 172 L180 260" stroke="${t.line}" stroke-width="1"/>
+      <rect x="80" y="117" width="10" height="12" rx="2" fill="${t.hw}"/><rect x="150" y="117" width="10" height="12" rx="2" fill="${t.hw}"/>
+      <rect x="114" y="142" width="12" height="4" rx="1" fill="${t.hw}" opacity=".9"/>`;
+    }
   };
 
   BWR.garmentSVG = function (type, color, opts) {
     const t = tones[color] || tones.black;
+    const id = 'g' + (++uid);
     const draw = shapes[type] || shapes.tee;
     const label = (opts && opts.label) || '';
-    return `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">${draw(t)}</svg>`;
+    const shadow = `<ellipse cx="120" cy="290" rx="74" ry="7" fill="url(#s${id})"/>`;
+    return `<svg viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}"${label ? '' : ' aria-hidden="true"'}>${defs(t, id)}${shadow}${draw(`url(#f${id})`, `url(#v${id})`, t)}</svg>`;
   };
 })();
